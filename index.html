@@ -36,7 +36,7 @@ section{padding:74px 0;border-top:1px solid #ffffff10}.section-head{display:flex
 .video-player-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .video-fallback{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:12px 4px 2px;color:var(--muted);font-size:.82rem}
 .video-fallback a{color:var(--lime);font-weight:800;text-decoration:underline}
-/* Video window sizes. On small screens fitPlayer() draws Google's player 800px wide and scales it down, so that all its buttons fit in one row. */
+/* Video window sizes. On small screens fitPlayer() draws Google's player 800px wide and scales it down, so that none of its buttons is cut off. */
 .video-modal{overflow:auto;overscroll-behavior:contain}
 .video-dialog{width:min(960px,100%,max(480px,(100vh - 190px)*16/9));margin:auto}
 .video-frame{aspect-ratio:auto;overflow:visible;background:none;border-radius:0}
@@ -107,7 +107,7 @@ const profilePhotoData = document.getElementById("profilePhoto").src;
 */
 const projects = [
  {title:"3D First Person Shooter Game",folder:"3D First person Shooter Game",category:"game",icon:"◈",type:"3D GAME",desc:"First-person gameplay, enemy encounters, immersive lighting and responsive combat interactions.",tags:["Unity 3D","C#","Gameplay"],videoUrl:"https://drive.google.com/file/d/1EIWRnABK8B9UTKfbeLKBH2F1-qgJBepp/view?usp=drive_link",glow:"#ff4d72",shade:"#40202e"},
- {title:"Air Penalty",folder:"AIR_Penlty",category:["ai","game"],icon:"⚽",type:"MOTION GAME",desc:"Webcam penalty game played with your body: kick the air, the ball follows your leg, and a goalkeeper dives to stop it.",tags:["Python","OpenCV","MediaPipe"],videoUrl:"https://drive.google.com/file/d/1K8JLgFJ-tM_euYFQS9BxuoV4zA6uYmdG/view?usp=drive_link",liveUrl:"https://air-penalty.vercel.app",glow:"#ffb81c",shade:"#17402a"},
+ {title:"Air Penalty",folder:"AIR_Penlty",category:["ai","game"],icon:"⚽",type:"MOTION GAME",desc:"Webcam penalty game played with your body: kick the air, the ball follows your leg, and a goalkeeper dives to stop it.",tags:["Python","OpenCV","MediaPipe"],videoUrl:"https://drive.google.com/file/d/1K8JLgFJ-tM_euYFQS9BxuoV4zA6uYmdG/view?usp=drive_link",phoneUrl:"videos/air-penalty.mp4",liveUrl:"https://air-penalty.vercel.app",glow:"#ffb81c",shade:"#17402a"},
  {title:"ANN Neural Lab VR",folder:"ANN_NEURAL_LAB_VR",category:"xr",icon:"⌘",type:"VR LEARNING",desc:"An immersive neural-network learning experience designed to make ANN concepts interactive in VR.",tags:["VR","ANN","Learning"],videoUrl:"https://drive.google.com/file/d/1UBfPy-OpgeLmM-DEP6O2RroYNoneiR4q/view?usp=drive_link",glow:"#a78bfa",shade:"#28234b"},
  {title:"AR + AI",folder:"AR+AI",category:"ai",icon:"✳",type:"AR + AI",desc:"Augmented reality combined with AI-powered interaction for context-aware 3D experiences.",tags:["AR Foundation","AI","Unity"],videoUrl:"https://drive.google.com/file/d/1ReG7fVa_C_2-qtyS-3xoyj7xCmofH-RE/view?usp=drive_link",glow:"#67e8f9",shade:"#163b4a"},
  {title:"Bicycle Simulator",folder:"BicycleSimulator",category:"simulation",icon:"↗",type:"PHYSICS SIM",desc:"A bicycle simulation focused on movement, steering response, physics and interactive control.",tags:["Physics","Vehicle","Unity"],videoUrl:"https://drive.google.com/file/d/12VOXQ6Es2w8RjZxa3C_Ogyhy8Uli8tIx/view?usp=drive_link",videoUrls:["https://drive.google.com/file/d/12VOXQ6Es2w8RjZxa3C_Ogyhy8Uli8tIx/view?usp=drive_link","https://drive.google.com/file/d/1qE-D7ZsENHNij9i7f1H7oVoCRB2PGd_k/view?usp=drive_link"],glow:"#c8ff54",shade:"#294321"},
@@ -146,29 +146,39 @@ function openVideo(project, videoIndex=0){
  const embed=videoEmbed(selectedUrl);
  if(embed){
    const extra=urls.length>1 ? `<div class="video-switcher" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">${urls.map((u,i)=>`<button class="btn ${i===videoIndex?'primary':''}" data-video-index="${i}" style="cursor:pointer;padding:7px 12px;font-size:.8rem">▶ Video ${i+1}</button>`).join("")}</div>` : "";
-   frame.innerHTML=extra+`<div class="video-player-wrap"><iframe src="${escapeHTML(embed)}" title="${escapeHTML(project.title)} video" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><button class="btn primary video-full" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full screen</button><div class="video-fallback"><span>If the preview stays blank, open the original Drive video:</span><a href="${escapeHTML(selectedUrl)}" target="_blank" rel="noopener noreferrer">Open video in Google Drive ↗</a></div>`;
-   const wrap=frame.querySelector(".video-player-wrap"), full=frame.querySelector(".video-full");
+   const google=`<iframe src="${escapeHTML(embed)}" title="${escapeHTML(project.title)} video" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+   /* On a touch screen Google's player puts its buttons in two rows over the video. There a small copy of the video (phoneUrl) plays in the phone's own player. */
+   const phoneUrl=navigator.maxTouchPoints>0 && project.phoneUrl;
+   frame.innerHTML=extra+`<div class="video-player-wrap">${phoneUrl?`<video src="${escapeHTML(phoneUrl)}" poster="${driveThumbUrl(selectedUrl)}" aria-label="${escapeHTML(project.title)} video" controls playsinline></video>`:google}</div><button class="btn primary video-full" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full screen</button><div class="video-fallback"><span>If the preview stays blank, open the original Drive video:</span><a href="${escapeHTML(selectedUrl)}" target="_blank" rel="noopener noreferrer">Open video in Google Drive ↗</a></div>`;
+   const wrap=frame.querySelector(".video-player-wrap"), full=frame.querySelector(".video-full"), video=wrap.querySelector("video");
    if(embed.includes("drive.google.com")) new ResizeObserver(()=>fitPlayer(wrap)).observe(wrap);
-   if(document.fullscreenEnabled) full.onclick=()=>wrap.requestFullscreen().then(()=>screen.orientation.lock("landscape")).catch(()=>{});
-   else full.remove();
+   if(video){video.onerror=()=>{wrap.innerHTML=google;fitPlayer(wrap)};video.play().catch(()=>{});}
+   if(document.fullscreenEnabled) full.onclick=()=>(wrap.querySelector("video")||wrap).requestFullscreen().then(()=>screen.orientation.lock("landscape")).catch(()=>{});
+   else {
+     full.remove();
+     /* An iPhone can show only a video in full screen, and says so when the video is loaded. */
+     if(video) video.onloadedmetadata=()=>{if(video.webkitSupportsFullscreen){full.onclick=()=>video.webkitEnterFullscreen();wrap.after(full)}};
+   }
    frame.querySelectorAll("[data-video-index]").forEach(b=>b.addEventListener("click",()=>openVideo(project,Number(b.dataset.videoIndex))));
    modal.classList.add("open");modal.setAttribute("aria-hidden","false");
  } else {window.open(selectedUrl || project.liveUrl || DRIVE_URL,"_blank","noopener");}
 }
-/* Google's player needs about 750px to show all its buttons in one row. On a phone they went into two rows and the last one was cut off. */
+/* Google's player needs about 750px for its buttons. On a smaller screen the last one is cut off, so there the player is drawn 800px wide and scaled down. */
 function fitPlayer(wrap){
  const player=wrap.querySelector("iframe"), scale=Math.min(1,wrap.clientWidth/800);
+ if(!player) return;
  player.style.cssText=scale<1?`width:${wrap.clientWidth/scale}px;height:${wrap.clientHeight/scale}px;transform:scale(${scale});transform-origin:0 0`:"";
 }
 function closeVideo(){
  const modal=document.getElementById("videoModal");modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.getElementById("videoFrame").innerHTML="";
 }
+function driveThumbUrl(url){
+ const match=(url||"").match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
+ return match ? "https://drive.google.com/thumbnail?id="+match[1]+"&sz=w1000" : "";
+}
 function driveThumbnail(url){
- if(!url) return "";
- const match=url.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
- if(!match) return "";
- const thumb="https://drive.google.com/thumbnail?id="+match[1]+"&sz=w1000";
- return `<img class="video-thumb-image" src="${thumb}" alt="" loading="lazy" onload="this.parentElement.classList.add('has-image')" onerror="this.remove()">`;
+ const thumb=driveThumbUrl(url);
+ return thumb && `<img class="video-thumb-image" src="${thumb}" alt="" loading="lazy" onload="this.parentElement.classList.add('has-image')" onerror="this.remove()">`;
 }
 function renderProjects(filter="all"){
  const grid=document.getElementById("projectGrid");

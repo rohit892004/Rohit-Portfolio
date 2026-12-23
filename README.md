@@ -16,6 +16,7 @@ A responsive static portfolio website for Unity development, game development, a
 
 - Edit `index.html` directly on GitHub or locally in VS Code.
 - Search for `const projects = [` to edit project titles, descriptions, categories, tags, and video URLs.
+- `phoneUrl` is a small copy of the video in the `videos/` folder. Phones and tablets play it in their own player, because Google's player does not fit on a touch screen. Projects without it use Google's player everywhere.
 - Commit/push changes; GitHub Pages republishes the site automatically.
 
 ## Video access
