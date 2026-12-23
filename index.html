@@ -36,6 +36,34 @@ section{padding:74px 0;border-top:1px solid #ffffff10}.section-head{display:flex
 .video-player-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .video-fallback{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:12px 4px 2px;color:var(--muted);font-size:.82rem}
 .video-fallback a{color:var(--lime);font-weight:800;text-decoration:underline}
+/* Video window sizes. Google's player needs at least 300px of height: below that it cuts off its own buttons. */
+.video-modal{overflow:auto;overscroll-behavior:contain}
+.video-dialog{width:min(960px,100%,max(480px,(100vh - 190px)*16/9));margin:auto}
+.video-frame{aspect-ratio:auto;overflow:visible;background:none;border-radius:0}
+.video-player-wrap{min-height:310px;background:#000}
+@media(max-width:900px),(max-height:520px){html:has(.video-modal.open){overflow:hidden}}
+@media(max-width:650px){
+.video-modal{padding:0;background:#03050bf7}
+.video-dialog{width:100%;padding:8px 0 14px;border:0;border-radius:0;background:none;box-shadow:none}
+.video-dialog-head{padding:0 12px 10px 16px}
+.video-close{flex:none;width:46px;height:46px;font-size:1.5rem}
+.video-player-wrap{aspect-ratio:auto;height:min(56.25vw + 190px,100vh - 150px);border-radius:0}
+.video-switcher{padding:0 16px}
+.video-fallback{padding:14px 16px 0;text-align:center}
+}
+/* Nothing may be wider than the screen, or the video window is pushed off its edge: the frame around the photo, and three boxes on small phones. */
+.hero{overflow-x:clip}
+@media(max-width:389px){.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stat{padding:14px 9px;overflow-wrap:anywhere}.stat span{font-size:.68rem}}
+@media(max-height:520px) and (orientation:landscape){
+.video-modal{padding:0;background:#000}
+.video-dialog{display:flex;flex-direction:row-reverse;width:100%;height:100vh;height:100dvh;min-height:310px;margin:0;padding:0;border:0;border-radius:0;background:#000}
+.video-dialog-head{flex:none;flex-direction:column;justify-content:flex-start;width:62px;padding:10px 0}
+.video-dialog-head strong,.video-fallback{display:none}
+.video-close{flex:none;width:46px;height:46px;font-size:1.5rem}
+.video-frame{flex:1;min-width:0;display:flex;flex-direction:row-reverse}
+.video-player-wrap{flex:1;min-width:0;width:auto;height:auto;aspect-ratio:auto;border-radius:0}
+.video-switcher{flex:none;flex-direction:column;margin:0!important;padding:14px 0 0 8px}
+}
 
 .skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.skill{padding:19px;border:1px solid var(--line);border-radius:17px;background:#ffffff03}.skill h3{font-size:.95rem;margin:0 0 9px}.skill p{font-size:.82rem;color:var(--muted);margin:0}
 .timeline{display:grid;grid-template-columns:1fr 1fr;gap:14px}.role{border-left:2px solid var(--lime);padding:4px 0 8px 20px}.role time{color:var(--lime);font-size:.78rem;font-weight:800}.role h3{margin:5px 0 2px;font-size:1rem}.role .company{color:var(--muted);font-size:.85rem}.role p{color:var(--muted);font-size:.85rem;margin:8px 0 0}
