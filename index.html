@@ -154,6 +154,7 @@ function openVideo(project, videoIndex=0){
    const google=`<iframe src="${escapeHTML(embed)}" title="${escapeHTML(project.title)} video" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
    /* On a touch screen Google's player puts its buttons in two rows over the video. There a small copy of the video (phoneUrl) plays in the phone's own player. */
    const phoneUrl=navigator.maxTouchPoints>0 && (project.phoneUrls ? project.phoneUrls[videoIndex] : project.phoneUrl);
+   clearPlayer();
    frame.innerHTML=extra+`<div class="video-player-wrap${phoneUrl?" own":""}">${phoneUrl?`<video src="${escapeHTML(phoneUrl)}" poster="${driveThumbUrl(selectedUrl)}" aria-label="${escapeHTML(project.title)} video" controls playsinline></video>`:google}</div><button class="btn primary video-full" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full screen</button><div class="video-fallback"><span>If the preview stays blank, open the original Drive video:</span><a href="${escapeHTML(selectedUrl)}" target="_blank" rel="noopener noreferrer">Open video in Google Drive ↗</a></div>`;
    const wrap=frame.querySelector(".video-player-wrap"), full=frame.querySelector(".video-full"), video=wrap.querySelector("video");
    if(embed.includes("drive.google.com")) new ResizeObserver(()=>fitPlayer(wrap)).observe(wrap);
@@ -175,7 +176,13 @@ function fitPlayer(wrap){
  player.style.cssText=scale<1?`width:${wrap.clientWidth/scale}px;height:${wrap.clientHeight/scale}px;transform:scale(${scale});transform-origin:0 0`:"";
 }
 function closeVideo(){
- const modal=document.getElementById("videoModal");modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.getElementById("videoFrame").innerHTML="";
+ const modal=document.getElementById("videoModal");modal.classList.remove("open");modal.setAttribute("aria-hidden","true");clearPlayer();
+}
+/* A removed video goes on loading, and after a few of them the next one cannot start. So the old video is unloaded first. */
+function clearPlayer(){
+ const frame=document.getElementById("videoFrame"), video=frame.querySelector("video");
+ if(video){video.onerror=null;video.removeAttribute("src");video.load();}
+ frame.innerHTML="";
 }
 function driveThumbUrl(url){
  const match=(url||"").match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
