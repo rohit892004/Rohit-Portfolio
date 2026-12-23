@@ -73,6 +73,7 @@ const profilePhotoData = document.getElementById("profilePhoto").src;
 */
 const projects = [
  {title:"3D First Person Shooter Game",folder:"3D First person Shooter Game",category:"game",icon:"◈",type:"3D GAME",desc:"First-person gameplay, enemy encounters, immersive lighting and responsive combat interactions.",tags:["Unity 3D","C#","Gameplay"],videoUrl:"https://drive.google.com/file/d/1EIWRnABK8B9UTKfbeLKBH2F1-qgJBepp/view?usp=drive_link",glow:"#ff4d72",shade:"#40202e"},
+ {title:"Air Penalty",folder:"AIR_Penlty",category:["ai","game"],icon:"⚽",type:"MOTION GAME",desc:"Webcam penalty game played with your body: kick the air, the ball follows your leg, and a goalkeeper dives to stop it.",tags:["Python","OpenCV","MediaPipe"],videoUrl:"",liveUrl:"https://air-penalty.vercel.app",glow:"#ffb81c",shade:"#17402a"},
  {title:"ANN Neural Lab VR",folder:"ANN_NEURAL_LAB_VR",category:"xr",icon:"⌘",type:"VR LEARNING",desc:"An immersive neural-network learning experience designed to make ANN concepts interactive in VR.",tags:["VR","ANN","Learning"],videoUrl:"https://drive.google.com/file/d/1UBfPy-OpgeLmM-DEP6O2RroYNoneiR4q/view?usp=drive_link",glow:"#a78bfa",shade:"#28234b"},
  {title:"AR + AI",folder:"AR+AI",category:"ai",icon:"✳",type:"AR + AI",desc:"Augmented reality combined with AI-powered interaction for context-aware 3D experiences.",tags:["AR Foundation","AI","Unity"],videoUrl:"https://drive.google.com/file/d/1ReG7fVa_C_2-qtyS-3xoyj7xCmofH-RE/view?usp=drive_link",glow:"#67e8f9",shade:"#163b4a"},
  {title:"Bicycle Simulator",folder:"BicycleSimulator",category:"simulation",icon:"↗",type:"PHYSICS SIM",desc:"A bicycle simulation focused on movement, steering response, physics and interactive control.",tags:["Physics","Vehicle","Unity"],videoUrl:"https://drive.google.com/file/d/12VOXQ6Es2w8RjZxa3C_Ogyhy8Uli8tIx/view?usp=drive_link",videoUrls:["https://drive.google.com/file/d/12VOXQ6Es2w8RjZxa3C_Ogyhy8Uli8tIx/view?usp=drive_link","https://drive.google.com/file/d/1qE-D7ZsENHNij9i7f1H7oVoCRB2PGd_k/view?usp=drive_link"],glow:"#c8ff54",shade:"#294321"},
@@ -114,7 +115,7 @@ function openVideo(project, videoIndex=0){
    frame.innerHTML=extra+`<div class="video-player-wrap"><iframe src="${escapeHTML(embed)}" title="${escapeHTML(project.title)} video" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="video-fallback"><span>If the preview stays blank, open the original Drive video:</span><a href="${escapeHTML(selectedUrl)}" target="_blank" rel="noopener noreferrer">Open video in Google Drive ↗</a></div>`;
    frame.querySelectorAll("[data-video-index]").forEach(b=>b.addEventListener("click",()=>openVideo(project,Number(b.dataset.videoIndex))));
    modal.classList.add("open");modal.setAttribute("aria-hidden","false");
- } else {window.open(selectedUrl || DRIVE_URL,"_blank","noopener");}
+ } else {window.open(selectedUrl || project.liveUrl || DRIVE_URL,"_blank","noopener");}
 }
 function closeVideo(){
  const modal=document.getElementById("videoModal");modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.getElementById("videoFrame").innerHTML="";
@@ -128,7 +129,7 @@ function driveThumbnail(url){
 }
 function renderProjects(filter="all"){
  const grid=document.getElementById("projectGrid");
- grid.innerHTML=projects.filter(p=>filter==="all"||p.category===filter).map(p=>`
+ grid.innerHTML=projects.filter(p=>filter==="all"||[].concat(p.category).includes(filter)).map(p=>`
   <article class="project">
    <div class="video-thumb" style="--glow:${p.glow};--shade:${p.shade}">
     ${driveThumbnail(p.videoUrl)}
@@ -138,7 +139,7 @@ function renderProjects(filter="all"){
    </div>
    <h3>${escapeHTML(p.title)}</h3><p>${escapeHTML(p.desc)}</p>
    <div class="chips">${p.tags.map(t=>`<span class="chip">${escapeHTML(t)}</span>`).join("")}</div>
-   <div class="project-actions"><button class="btn primary" style="padding:8px 13px;font-size:.78rem;border:0;cursor:pointer" data-play="${escapeHTML(p.title)}">▶ Watch video${p.videoUrls&&p.videoUrls.length>1?"s (2)":""}</button><a class="small-link" href="${DRIVE_URL}" target="_blank" rel="noopener">Project folder ↗</a></div>
+   <div class="project-actions"><button class="btn primary" style="padding:8px 13px;font-size:.78rem;border:0;cursor:pointer" data-play="${escapeHTML(p.title)}">▶ ${p.liveUrl&&!p.videoUrl?"Play live":"Watch video"}${p.videoUrls&&p.videoUrls.length>1?"s (2)":""}</button>${p.liveUrl&&p.videoUrl?`<a class="small-link" href="${escapeHTML(p.liveUrl)}" target="_blank" rel="noopener">Play live ↗</a>`:""}<a class="small-link" href="${DRIVE_URL}" target="_blank" rel="noopener">Project folder ↗</a></div>
   </article>`).join("");
  grid.querySelectorAll("[data-play]").forEach(btn=>btn.addEventListener("click",()=>{const project=projects.find(p=>p.title===btn.dataset.play);if(project)openVideo(project)}));
 }
