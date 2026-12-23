@@ -36,18 +36,23 @@ section{padding:74px 0;border-top:1px solid #ffffff10}.section-head{display:flex
 .video-player-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .video-fallback{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:12px 4px 2px;color:var(--muted);font-size:.82rem}
 .video-fallback a{color:var(--lime);font-weight:800;text-decoration:underline}
-/* Video window sizes. Google's player needs at least 300px of height: below that it cuts off its own buttons. */
+/* Video window sizes. On small screens fitPlayer() draws Google's player 800px wide and scales it down, so that all its buttons fit in one row. */
 .video-modal{overflow:auto;overscroll-behavior:contain}
 .video-dialog{width:min(960px,100%,max(480px,(100vh - 190px)*16/9));margin:auto}
 .video-frame{aspect-ratio:auto;overflow:visible;background:none;border-radius:0}
-.video-player-wrap{min-height:310px;background:#000}
-@media(max-width:900px),(max-height:520px){html:has(.video-modal.open){overflow:hidden}}
+.video-player-wrap{background:#000}
+.video-player-wrap:fullscreen{border-radius:0}
+.video-frame .video-full{display:none}
+@media(max-width:900px),(max-height:520px){
+html:has(.video-modal.open){overflow:hidden}
+.video-frame .video-full{display:flex;width:max-content;margin:16px auto 0;padding:12px 22px;cursor:pointer}
+}
 @media(max-width:650px){
 .video-modal{padding:0;background:#03050bf7}
 .video-dialog{width:100%;padding:8px 0 14px;border:0;border-radius:0;background:none;box-shadow:none}
 .video-dialog-head{padding:0 12px 10px 16px}
 .video-close{flex:none;width:46px;height:46px;font-size:1.5rem}
-.video-player-wrap{aspect-ratio:auto;height:min(56.25vw + 190px,100vh - 150px);border-radius:0}
+.video-player-wrap{border-radius:0}
 .video-switcher{padding:0 16px}
 .video-fallback{padding:14px 16px 0;text-align:center}
 }
@@ -56,13 +61,14 @@ section{padding:74px 0;border-top:1px solid #ffffff10}.section-head{display:flex
 @media(max-width:389px){.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stat{padding:14px 9px;overflow-wrap:anywhere}.stat span{font-size:.68rem}}
 @media(max-height:520px) and (orientation:landscape){
 .video-modal{padding:0;background:#000}
-.video-dialog{display:flex;flex-direction:row-reverse;width:100%;height:100vh;height:100dvh;min-height:310px;margin:0;padding:0;border:0;border-radius:0;background:#000}
+.video-dialog{display:flex;flex-direction:row-reverse;width:100%;height:100vh;height:100dvh;margin:0;padding:0;border:0;border-radius:0;background:#000}
 .video-dialog-head{flex:none;flex-direction:column;justify-content:flex-start;width:62px;padding:10px 0}
 .video-dialog-head strong,.video-fallback{display:none}
 .video-close{flex:none;width:46px;height:46px;font-size:1.5rem}
 .video-frame{flex:1;min-width:0;display:flex;flex-direction:row-reverse}
 .video-player-wrap{flex:1;min-width:0;width:auto;height:auto;aspect-ratio:auto;border-radius:0}
 .video-switcher{flex:none;flex-direction:column;margin:0!important;padding:14px 0 0 8px}
+.video-frame .video-full{position:fixed;right:8px;bottom:12px;width:46px;height:46px;margin:0;padding:0;font-size:0}
 }
 
 .skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.skill{padding:19px;border:1px solid var(--line);border-radius:17px;background:#ffffff03}.skill h3{font-size:.95rem;margin:0 0 9px}.skill p{font-size:.82rem;color:var(--muted);margin:0}
@@ -140,10 +146,19 @@ function openVideo(project, videoIndex=0){
  const embed=videoEmbed(selectedUrl);
  if(embed){
    const extra=urls.length>1 ? `<div class="video-switcher" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">${urls.map((u,i)=>`<button class="btn ${i===videoIndex?'primary':''}" data-video-index="${i}" style="cursor:pointer;padding:7px 12px;font-size:.8rem">▶ Video ${i+1}</button>`).join("")}</div>` : "";
-   frame.innerHTML=extra+`<div class="video-player-wrap"><iframe src="${escapeHTML(embed)}" title="${escapeHTML(project.title)} video" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="video-fallback"><span>If the preview stays blank, open the original Drive video:</span><a href="${escapeHTML(selectedUrl)}" target="_blank" rel="noopener noreferrer">Open video in Google Drive ↗</a></div>`;
+   frame.innerHTML=extra+`<div class="video-player-wrap"><iframe src="${escapeHTML(embed)}" title="${escapeHTML(project.title)} video" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><button class="btn primary video-full" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full screen</button><div class="video-fallback"><span>If the preview stays blank, open the original Drive video:</span><a href="${escapeHTML(selectedUrl)}" target="_blank" rel="noopener noreferrer">Open video in Google Drive ↗</a></div>`;
+   const wrap=frame.querySelector(".video-player-wrap"), full=frame.querySelector(".video-full");
+   if(embed.includes("drive.google.com")) new ResizeObserver(()=>fitPlayer(wrap)).observe(wrap);
+   if(document.fullscreenEnabled) full.onclick=()=>wrap.requestFullscreen().then(()=>screen.orientation.lock("landscape")).catch(()=>{});
+   else full.remove();
    frame.querySelectorAll("[data-video-index]").forEach(b=>b.addEventListener("click",()=>openVideo(project,Number(b.dataset.videoIndex))));
    modal.classList.add("open");modal.setAttribute("aria-hidden","false");
  } else {window.open(selectedUrl || project.liveUrl || DRIVE_URL,"_blank","noopener");}
+}
+/* Google's player needs about 750px to show all its buttons in one row. On a phone they went into two rows and the last one was cut off. */
+function fitPlayer(wrap){
+ const player=wrap.querySelector("iframe"), scale=Math.min(1,wrap.clientWidth/800);
+ player.style.cssText=scale<1?`width:${wrap.clientWidth/scale}px;height:${wrap.clientHeight/scale}px;transform:scale(${scale});transform-origin:0 0`:"";
 }
 function closeVideo(){
  const modal=document.getElementById("videoModal");modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.getElementById("videoFrame").innerHTML="";
