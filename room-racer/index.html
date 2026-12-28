@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0d12">
+<meta name="description" content="Room Racer — Mixed Reality multiplayer racing game for Meta Quest 3 and Quest 3S, built with Unity, C#, and the Meta XR SDK ecosystem.">
+<title>Room Racer — Mixed Reality Multiplayer Racing Game | Rohit Kumar</title>
+<style>
+:root{
+  --bg:#0b0d12;
+  --panel:#121620;
+  --panel2:#171c27;
+  --text:#f5f7fb;
+  --muted:#a5adbd;
+  --line:#293140;
+  --lime:#c8ff54;
+  --cyan:#74e7ff;
+  --orange:#ff8c2b;
+  --orange-glow:#ff8c2b44;
+  --radius:22px;
+  --max:1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  margin:0;
+  background:
+    radial-gradient(ellipse at 85% 0%, #ff8c2b1f 0, transparent 38%),
+    radial-gradient(ellipse at 12% 10%, #1a2631 0, transparent 36%),
+    var(--bg);
+  color:var(--text);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  line-height:1.6;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+img,video{display:block;max-width:100%}
+.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+
+/* Navigation */
+nav{
+  position:sticky;top:0;z-index:20;
+  background:#0b0d12df;
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid #ffffff12;
+}
+.navin{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.nav-left{display:flex;align-items:center;gap:18px}
+.brand{font-weight:850;letter-spacing:-.04em;font-size:1.1rem}
+.brand span{color:var(--lime)}
+.back-link{
+  display:inline-flex;align-items:center;gap:7px;
+  color:var(--muted);font-size:.86rem;font-weight:600;
+  border:1px solid #ffffff18;border-radius:999px;padding:7px 13px;
+  transition:.2s;
+}
+.back-link:hover{color:var(--text);border-color:#c8ff5466}
+.navlinks{display:flex;gap:22px;color:var(--muted);font-size:.88rem}
+.navlinks a:hover{color:var(--lime)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  border:1px solid var(--line);border-radius:999px;
+  padding:11px 18px;font-weight:750;font-size:.9rem;
+  background:#ffffff06;color:var(--text);cursor:pointer;transition:.2s;
+}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn.primary{background:var(--lime);color:#11170b;border-color:var(--lime)}
+.btn.accent{
+  background:linear-gradient(135deg,#ff9a3c,#ff6b1a);
+  color:#140c04;border-color:#ff9a3c;
+  box-shadow:0 10px 30px #ff7b1a30;
+}
+.btn.outline-cyan{border-color:#74e7ff55;color:var(--cyan);background:#74e7ff0d}
+.btn.sm{padding:8px 14px;font-size:.82rem}
+
+/* Hero Banner */
+.hero{
+  position:relative;overflow:hidden;
+  padding:64px 0 72px;
+  border-bottom:1px solid #ffffff12;
+}
+.hero-bg{
+  position:absolute;inset:0;z-index:-2;
+  background:url("assets/hero.jpg") center/cover no-repeat;
+  opacity:.24;filter:saturate(1.1);
+}
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:
+    linear-gradient(90deg,#0b0d12 0%,#0b0d12e8 48%,#0b0d12a6 100%),
+    linear-gradient(0deg,#0b0d12 0%,transparent 35%,#0b0d1299 100%);
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.15fr .85fr;
+  gap:44px;align-items:center;
+}
+.status-row{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:20px}
+.pill{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid #ffffff22;border-radius:999px;
+  padding:6px 12px;font-size:.76rem;font-weight:750;
+  letter-spacing:.04em;text-transform:uppercase;
+  background:#121620cc;color:#dce3ef;
+}
+.pill.status{border-color:#ff8c2b66;color:#ffbe85;background:#ff8c2b14}
+.pill.status .dot{width:7px;height:7px;border-radius:50%;background:var(--orange);box-shadow:0 0 10px var(--orange)}
+.pill.xr{border-color:#74e7ff55;color:var(--cyan);background:#74e7ff0e}
+.pill.platform{border-color:#c8ff5444;color:var(--lime);background:#c8ff540c}
+.hero-logo{
+  width:min(360px,78%);height:auto;margin:0 0 18px;
+  filter:drop-shadow(0 16px 32px #000000aa);
+}
+.hero h1{
+  font-size:clamp(2.2rem,5vw,3.9rem);
+  letter-spacing:-.055em;line-height:1.03;margin:0 0 16px;font-weight:900;
+}
+.hero h1 span{
+  background:linear-gradient(90deg,var(--orange),#ffd27a);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-lead{color:#c9d1e0;font-size:1.05rem;max-width:580px;margin:0}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.store-notice{
+  margin-top:18px;
+  display:inline-flex;align-items:center;gap:10px;
+  border-left:3px solid var(--orange);
+  padding:6px 0 6px 12px;
+  font-size:.84rem;color:var(--muted);
+}
+.store-notice strong{color:#ffd2a6}
+
+.hero-media{
+  position:relative;border-radius:20px;overflow:hidden;
+  border:1px solid #ff8c2b4d;
+  background:#090b10;
+  box-shadow:0 28px 80px #000a, 0 0 0 1px #ffffff10 inset;
+  cursor:pointer;
+  transition:.25s;
+}
+.hero-media:hover{transform:translateY(-4px);border-color:#ff8c2b99}
+.hero-media img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.hero-media::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(0deg,#080a10cc 0%,transparent 52%);
+  pointer-events:none;
+}
+.hero-play{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;
+  width:68px;height:68px;border-radius:50%;
+  border:2px solid #ffffffcc;
+  background:linear-gradient(135deg,#ff9a3c,#ff6b1a);
+  color:#110b04;font-size:1.45rem;
+  display:grid;place-items:center;cursor:pointer;
+  box-shadow:0 12px 36px #000000aa, 0 0 0 8px #ff8c2b28;
+  transition:.2s;
+}
+.hero-media:hover .hero-play{transform:translate(-50%,-50%) scale(1.09)}
+.hero-media-cap{
+  position:absolute;left:16px;right:16px;bottom:14px;z-index:2;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:#fff;
+}
+.hero-media-cap span:last-child{color:#ffd2a6}
+
+/* Specs Ribbon */
+.specs-ribbon{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:12px;
+  margin-top:34px;
+}
+.spec{
+  background:linear-gradient(155deg,#171c27e8,#10131ae8);
+  border:1px solid var(--line);border-radius:16px;padding:16px 18px;
+}
+.spec span{
+  display:block;font-size:.7rem;text-transform:uppercase;
+  letter-spacing:.13em;color:var(--muted);font-weight:750;
+}
+.spec strong{display:block;margin-top:4px;font-size:.96rem;color:var(--text)}
+
+/* Sections */
+section{padding:70px 0;border-bottom:1px solid #ffffff10}
+.section-head{
+  display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:28px;
+}
+.kicker{
+  color:var(--lime);font-size:.75rem;letter-spacing:.16em;
+  text-transform:uppercase;font-weight:850;
+}
+.section-head h2{
+  font-size:clamp(1.85rem,3.6vw,2.9rem);
+  letter-spacing:-.05em;line-height:1.08;margin:8px 0 0;
+}
+.section-head p{color:var(--muted);max-width:460px;margin:0;font-size:.95rem}
+
+.panel{
+  background:linear-gradient(145deg,#171c27,#10131a);
+  border:1px solid var(--line);border-radius:var(--radius);padding:28px;
+}
+.panel h3{margin:0 0 12px;font-size:1.15rem}
+.panel p{color:var(--muted);margin:0 0 12px}
+.panel p:last-child{margin-bottom:0}
+
+.overview-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:18px}
+.info-list{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.info-list li{
+  display:flex;justify-content:space-between;gap:16px;
+  padding-bottom:10px;border-bottom:1px solid #ffffff10;font-size:.9rem;
+}
+.info-list li:last-child{padding-bottom:0;border-bottom:0}
+.info-list .label{color:var(--muted);flex:none}
+.info-list .val{color:var(--text);font-weight:650;text-align:right}
+.info-list .val.orange{color:#ffbe85}
+
+/* Features Grid */
+.features-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+}
+.feature{
+  position:relative;
+  background:linear-gradient(155deg,#171c27,#10131a);
+  border:1px solid var(--line);border-radius:18px;padding:22px;
+  transition:.2s;
+}
+.feature:hover{border-color:#ff8c2b66;transform:translateY(-3px)}
+.feature-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:34px;height:34px;border-radius:10px;
+  background:#ff8c2b1c;border:1px solid #ff8c2b4d;
+  color:#ffb470;font-size:.82rem;font-weight:850;margin-bottom:14px;
+}
+.feature h3{margin:0 0 6px;font-size:1rem;letter-spacing:-.02em}
+.feature p{margin:0;color:var(--muted);font-size:.88rem}
+
+/* Tech & Contribution */
+.split-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.tech-highlight{
+  margin-top:16px;padding:16px 18px;border-radius:15px;
+  background:#74e7ff0d;border:1px solid #74e7ff35;
+  font-size:.88rem;color:#cfeaf5;
+}
+.tech-highlight strong{color:var(--cyan)}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.chip{
+  font-size:.82rem;border:1px solid #ffffff1c;color:#dce3ef;
+  border-radius:999px;padding:7px 13px;background:#ffffff06;font-weight:600;
+}
+.chip.primary-sdk{border-color:#74e7ff66;background:#74e7ff16;color:#d6f6ff}
+.chip.accent-chip{border-color:#ff8c2b55;background:#ff8c2b14;color:#ffd0a3}
+
+.contrib-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.contrib-list li{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:11px 14px;border-radius:13px;
+  background:#ffffff04;border:1px solid #ffffff0e;
+  color:#dce3ef;font-size:.9rem;
+}
+.contrib-list li::before{
+  content:"▸";color:var(--lime);font-weight:900;flex:none;margin-top:1px;
+}
+
+/* Trailer Showcase */
+.trailer-box{
+  position:relative;border-radius:20px;overflow:hidden;
+  border:1px solid var(--line);background:#05070b;
+  box-shadow:0 24px 70px #000a;
+  margin-bottom:24px;
+}
+.trailer-box video{
+  width:100%;aspect-ratio:16/9;display:block;background:#000;
+}
+.trailer-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:14px 18px;border-top:1px solid #ffffff12;background:#111620;
+  font-size:.85rem;color:var(--muted);
+}
+.trailer-bar strong{color:var(--text)}
+
+/* Media Gallery */
+.gallery-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+}
+.gallery-item{
+  position:relative;overflow:hidden;border-radius:16px;
+  border:1px solid var(--line);background:#10131a;
+  cursor:pointer;padding:0;text-align:left;transition:.22s;
+}
+.gallery-item:hover{transform:translateY(-4px);border-color:#c8ff5477}
+.gallery-item img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:.3s}
+.gallery-item:hover img{transform:scale(1.03)}
+.gallery-cap{
+  padding:13px 15px;border-top:1px solid #ffffff10;
+}
+.gallery-cap strong{display:block;font-size:.9rem;color:var(--text);margin-bottom:2px}
+.gallery-cap span{display:block;font-size:.78rem;color:var(--muted)}
+.gallery-badge{
+  position:absolute;top:10px;left:10px;
+  background:#0b0d12d6;border:1px solid #ffffff28;
+  color:#fff;font-size:.66rem;font-weight:800;letter-spacing:.1em;
+  text-transform:uppercase;padding:4px 9px;border-radius:999px;
+}
+.gallery-badge.real{border-color:#c8ff5466;color:var(--lime)}
+
+/* CTA Band */
+.cta-band{
+  display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  background:linear-gradient(130deg,#201a16,#121722);
+  border:1px solid #ff8c2b44;border-radius:26px;
+  padding:clamp(24px,4vw,42px);
+}
+.cta-band h2{margin:6px 0 8px;font-size:clamp(1.6rem,3vw,2.4rem);letter-spacing:-.04em}
+.cta-band p{margin:0;color:var(--muted);max-width:560px;font-size:.95rem}
+.cta-actions{display:flex;gap:12px;flex-wrap:wrap}
+
+footer{padding:28px 0;color:var(--muted);font-size:.82rem}
+.footerin{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.footer-links{display:flex;gap:18px;flex-wrap:wrap}
+.footer-links a:hover{color:var(--lime)}
+
+/* Lightbox / Video Modal */
+.modal{
+  position:fixed;inset:0;z-index:99;background:#03050bf0;
+  display:none;align-items:center;justify-content:center;padding:20px;
+}
+.modal.open{display:flex}
+.modal-dialog{
+  width:min(1040px,100%);
+  background:#111620;border:1px solid #ffffff26;border-radius:20px;
+  padding:14px;box-shadow:0 30px 100px #000c;
+}
+.modal-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:2px 4px 12px;
+}
+.modal-head strong{font-size:.98rem}
+.modal-close{
+  width:38px;height:38px;border-radius:50%;
+  border:1px solid #ffffff30;background:#202735;color:#fff;
+  font-size:1.25rem;cursor:pointer;flex:none;
+}
+.modal-body{position:relative;border-radius:12px;overflow:hidden;background:#05070b}
+.modal-body img{width:100%;max-height:74vh;object-fit:contain;margin:auto}
+.modal-body video{width:100%;aspect-ratio:16/9;max-height:74vh;display:block;background:#000}
+.modal-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:12px 4px 2px;font-size:.84rem;color:var(--muted);
+}
+.modal-nav{display:flex;gap:8px}
+.modal-nav button{
+  border:1px solid var(--line);background:#1b2230;color:var(--text);
+  border-radius:999px;padding:6px 14px;cursor:pointer;font-size:.82rem;font-weight:700;
+}
+.modal-nav button:hover{border-color:var(--lime);color:var(--lime)}
+
+@media(max-width:960px){
+  .hero-grid,.overview-grid,.split-grid{grid-template-columns:1fr}
+  .specs-ribbon{grid-template-columns:repeat(2,1fr)}
+  .features-grid,.gallery-grid{grid-template-columns:repeat(2,1fr)}
+  .navlinks{display:none}
+}
+@media(max-width:640px){
+  .wrap{width:min(var(--max),calc(100% - 28px))}
+  .hero{padding:42px 0 48px}
+  .features-grid,.gallery-grid{grid-template-columns:1fr}
+  .specs-ribbon{grid-template-columns:1fr 1fr}
+  .panel{padding:21px}
+  .section-head{display:block}
+  .section-head p{margin-top:10px}
+  .navin{height:66px}
+  .back-link span{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap navin">
+    <div class="nav-left">
+      <a class="brand" href="../index.html">ROHIT<span>.</span></a>
+      <a class="back-link" href="../index.html#work">← <span>Back to Projects</span></a>
+    </div>
+    <div class="navlinks">
+      <a href="#overview">Overview</a>
+      <a href="#features">Features</a>
+      <a href="#tech">Technologies</a>
+      <a href="#contribution">Contribution</a>
+      <a href="#gallery">Gallery</a>
+    </div>
+    <a class="btn accent sm" href="https://www.meta.com/s/4lwnhbb4g" target="_blank" rel="noopener noreferrer">Alpha Testing ↗</a>
+  </div>
+</nav>
+
+<main>
+  <header class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="status-row">
+            <span class="pill status"><span class="dot"></span> Submitted · Pending Meta Review</span>
+            <span class="pill platform">Meta Quest 3 / 3S</span>
+            <span class="pill xr">Meta XR SDK</span>
+          </div>
+          <img class="hero-logo" src="assets/logo.png" alt="Room Racer logo">
+          <h1>Room Racer — <span>Mixed Reality</span> Multiplayer Racing</h1>
+          <p class="hero-lead">An immersive Mixed Reality multiplayer racing game built with Unity and the Meta XR SDK ecosystem. Turn your real room into a custom racing circuit and race up to four players online or on local Wi-Fi.</p>
+          <div class="hero-actions">
+            <button class="btn accent" type="button" id="openTrailerBtn">▶ Watch Trailer</button>
+            <a class="btn primary" href="https://www.meta.com/s/4lwnhbb4g" target="_blank" rel="noopener noreferrer">Join Alpha Testing ↗</a>
+            <a class="btn outline-cyan" href="#gallery">Media Gallery ↓</a>
+          </div>
+          <div class="store-notice">
+            <span><strong>Status:</strong> Submitted to Meta Horizon Store for review on 26 December 2026. Not yet publicly available on the Store.</span>
+          </div>
+        </div>
+
+        <div class="hero-media" id="heroTrailerCard" role="button" tabindex="0" aria-label="Play Room Racer gameplay trailer">
+          <img src="assets/cover.jpg" alt="Room Racer gameplay cover showing toy race cars on a glowing track in a living room">
+          <div class="hero-play" aria-hidden="true">▶</div>
+          <div class="hero-media-cap">
+            <span>Official Gameplay Trailer</span>
+            <span>1080p MP4</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="specs-ribbon">
+        <div class="spec"><span>Platform</span><strong>Meta Quest 3 / Quest 3S</strong></div>
+        <div class="spec"><span>Engine &amp; Language</span><strong>Unity · C#</strong></div>
+        <div class="spec"><span>XR Ecosystem</span><strong>Meta XR / All-in-One SDK</strong></div>
+        <div class="spec"><span>Multiplayer</span><strong>Up to 4 Players Online</strong></div>
+      </div>
+    </div>
+  </header>
+
+  <section id="overview">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="kicker">01 / Overview</div>
+          <h2>Your room becomes<br>the race track.</h2>
+        </div>
+        <p>Built natively for Meta Quest headsets using Meta Passthrough, Spatial Environment APIs, and real-time multiplayer networking.</p>
+      </div>
+
+      <div class="overview-grid">
+        <div class="panel">
+          <h3>Project Overview</h3>
+          <p><strong>Room Racer</strong> is an immersive Mixed Reality multiplayer racing game developed entirely using Unity and the <strong>Meta XR SDK</strong> ecosystem. It transforms the player's physical surroundings into an interactive racing environment where players can draw custom racing tracks around real furniture and obstacles, then compete head-to-head with other players.</p>
+          <p>The project uses Meta's native XR development ecosystem for headset integration, passthrough rendering, spatial interactions, and immersive gameplay — keeping your room shape private on-device while synchronizing vehicles, laps, and race state between players over online Relay/Lobby or local Wi-Fi.</p>
+          <p>Dynamic day and night racing modes, custom vehicle physics, Quest controller plus external gamepad support, and robust reconnection handling come together to deliver a responsive, playful MR racing experience tailored for Meta Quest 3 and Quest 3S.</p>
+        </div>
+
+        <div class="panel">
+          <h3>Project Information</h3>
+          <ul class="info-list">
+            <li><span class="label">Project</span><span class="val">Room Racer</span></li>
+            <li><span class="label">Category</span><span class="val">Mixed Reality / XR Gaming / Multiplayer</span></li>
+            <li><span class="label">Platform</span><span class="val">Meta Quest 3 / Quest 3S</span></li>
+            <li><span class="label">Game Engine</span><span class="val">Unity Engine</span></li>
+            <li><span class="label">Language</span><span class="val">C#</span></li>
+            <li><span class="label">XR Framework</span><span class="val">Meta XR SDK / All-in-One SDK</span></li>
+            <li><span class="label">Players</span><span class="val">Single-player &amp; up to 4 Players</span></li>
+            <li><span class="label">Store Status</span><span class="val orange">Submitted for review (26 Dec 2026)</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="kicker">02 / Key Features</div>
+          <h2>Designed for Mixed Reality<br>competition.</h2>
+        </div>
+        <p>Every system is built to blend real-world rooms with responsive arcade racing physics and multiplayer reliability.</p>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature"><div class="feature-num">01</div><h3>Real-World Passthrough Racing</h3><p>Mixed Reality racing rendered directly over live Meta Quest passthrough so your physical room frames every corner and straightaway.</p></article>
+        <article class="feature"><div class="feature-num">02</div><h3>Custom Track Creation</h3><p>Draw and shape custom racing tracks directly inside your physical environment around floors, walls, tables, and boxes.</p></article>
+        <article class="feature"><div class="feature-num">03</div><h3>4-Player Online Multiplayer</h3><p>Compete in online multiplayer races supporting up to four players, with lobby discovery, relay connectivity, and local Wi-Fi play.</p></article>
+        <article class="feature"><div class="feature-num">04</div><h3>Custom Vehicle Controller</h3><p>Purpose-built vehicle controller and arcade racing mechanics tuned for drift, boost, elevation climbs, and crisp MR readability.</p></article>
+        <article class="feature"><div class="feature-num">05</div><h3>Quest &amp; External Controller Support</h3><p>Play with Meta Quest Touch controllers or compatible external game controllers with configurable input handling.</p></article>
+        <article class="feature"><div class="feature-num">06</div><h3>Spatial Environment Integration</h3><p>Uses Meta Spatial Environment APIs to map floors, walls, and room geometry so roads and ramps naturally conform to your space.</p></article>
+        <article class="feature"><div class="feature-num">07</div><h3>Dynamic Day &amp; Night Modes</h3><p>Switch between bright daylight races and atmospheric night racing complete with vehicle headlights and glowing checkpoint gates.</p></article>
+        <article class="feature"><div class="feature-num">08</div><h3>Connectivity &amp; Reconnection</h3><p>Built-in multiplayer connectivity, lobby state synchronization, and reconnection handling keep races resilient across sessions.</p></article>
+        <article class="feature"><div class="feature-num">09</div><h3>Blended Physical &amp; Virtual Play</h3><p>Immersive Mixed Reality gameplay fusing physical room obstacles with illuminated virtual tracks, boost pads, and live HUD markers.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="tech">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="kicker">03 / Stack &amp; Role</div>
+          <h2>Technologies &amp;<br>My Contribution.</h2>
+        </div>
+        <p>Powered by Meta's native XR SDK ecosystem on Unity Engine, engineered from prototyping through Meta Horizon Store submission.</p>
+      </div>
+
+      <div class="split-grid">
+        <div class="panel">
+          <h3>Technologies Used</h3>
+          <p>Core engine, XR ecosystem, rendering, and multiplayer stack powering Room Racer:</p>
+          <div class="chips">
+            <span class="chip accent-chip">Unity Engine</span>
+            <span class="chip accent-chip">C#</span>
+            <span class="chip primary-sdk">Meta XR SDK</span>
+            <span class="chip primary-sdk">Meta All-in-One SDK</span>
+            <span class="chip primary-sdk">Meta Passthrough</span>
+            <span class="chip primary-sdk">Meta Spatial Environment APIs</span>
+            <span class="chip primary-sdk">Meta XR Interaction SDK components</span>
+            <span class="chip">Meta Quest 3 / 3S</span>
+            <span class="chip">Multiplayer Networking</span>
+            <span class="chip">Unity Netcode for GameObjects</span>
+            <span class="chip">Unity Transport &amp; Services</span>
+            <span class="chip">Universal Render Pipeline (URP)</span>
+            <span class="chip">Unity Input System</span>
+          </div>
+          <div class="tech-highlight">
+            <strong>Primary XR Ecosystem:</strong> Room Racer relies on the <strong>Meta XR SDK / Meta All-in-One SDK</strong> for native Quest headset integration, passthrough rendering, spatial scene understanding, and XR interaction components where applicable.
+          </div>
+        </div>
+
+        <div class="panel" id="contribution">
+          <h3>My Role &amp; Contribution</h3>
+          <p>Worked on the development of the complete Mixed Reality racing experience, including:</p>
+          <ul class="contrib-list">
+            <li>Meta XR SDK integration and headset functionality.</li>
+            <li>Mixed Reality passthrough implementation.</li>
+            <li>Spatial environment interaction.</li>
+            <li>Custom track creation mechanics.</li>
+            <li>Vehicle interaction and gameplay systems.</li>
+            <li>Multiplayer racing implementation.</li>
+            <li>Controller integration and gameplay optimisation.</li>
+            <li>Meta Quest build preparation and Store submission.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="kicker">04 / Media Gallery</div>
+          <h2>Trailer &amp; Actual<br>Project Screenshots.</h2>
+        </div>
+        <p>Captured directly from Room Racer builds and Meta Quest 3 passthrough testing — click any screenshot to view full size.</p>
+      </div>
+
+      <div class="trailer-box" id="trailerSection">
+        <video id="inlineTrailer" src="assets/trailer.mp4" poster="assets/cover.jpg" controls playsinline preload="metadata" aria-label="Room Racer gameplay trailer"></video>
+        <div class="trailer-bar">
+          <span><strong>Room Racer — Official Gameplay Trailer</strong> · 1080p MP4</span>
+          <span>Meta Quest 3 / Quest 3S Mixed Reality</span>
+        </div>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid">
+        <button class="gallery-item" type="button" data-idx="0">
+          <img src="assets/photo-1.jpg" alt="Custom racing track drawn around living room furniture" loading="lazy">
+          <div class="gallery-cap"><strong>Custom Track Creation</strong><span>Draw glowing circuits around tables, rugs, and physical room obstacles.</span></div>
+        </button>
+        <button class="gallery-item" type="button" data-idx="1">
+          <img src="assets/photo-2.jpg" alt="Four cars lined up on the starting grid with player names" loading="lazy">
+          <div class="gallery-cap"><strong>4-Player Starting Grid</strong><span>Line up against Tiny Otter, Rocket Tiger, and Turbo Koala for race start.</span></div>
+        </button>
+        <button class="gallery-item" type="button" data-idx="2">
+          <img src="assets/photo-3.jpg" alt="Race cars climbing over a box ramp with live race position HUD" loading="lazy">
+          <div class="gallery-cap"><strong>Spatial Elevation &amp; HUD</strong><span>Cars climb physical box ramps with live rank and distance telemetry.</span></div>
+        </button>
+        <button class="gallery-item" type="button" data-idx="3">
+          <img src="assets/photo-4.jpg" alt="Tight multiplayer racing action through a hairpin corner" loading="lazy">
+          <div class="gallery-cap"><strong>Multiplayer Pack Racing</strong><span>Wheel-to-wheel corners with translucent ghosting and live player tags.</span></div>
+        </button>
+        <button class="gallery-item" type="button" data-idx="4">
+          <img src="assets/photo-5.jpg" alt="Dynamic night racing mode with glowing headlights and checkpoints" loading="lazy">
+          <div class="gallery-cap"><strong>Dynamic Night Mode</strong><span>Headlights illuminate the room floor with glowing gates and boost pickups.</span></div>
+        </button>
+        <button class="gallery-item" type="button" data-idx="5">
+          <span class="gallery-badge real">Quest 3 Capture</span>
+          <img src="assets/headset-capture.jpg" alt="Real Meta Quest 3 passthrough capture showing controller guide overlay" loading="lazy">
+          <div class="gallery-cap"><strong>In-Headset Passthrough Capture</strong><span>Authentic Quest 3 capture showing controller controls over live passthrough.</span></div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section style="border-bottom:0">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <div class="kicker" style="color:var(--orange)">Alpha Testing Access</div>
+          <h2>Try Room Racer on Meta Quest.</h2>
+          <p>Room Racer was submitted to the Meta Horizon Store for review on <strong>26 December 2026</strong> and is currently pending Meta approval. Public Store availability will follow approval — until then, you can join the alpha test link below.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn accent" href="https://www.meta.com/s/4lwnhbb4g" target="_blank" rel="noopener noreferrer">Alpha Testing ↗</a>
+          <a class="btn" href="privacy.html">Privacy Policy</a>
+          <a class="btn" href="../index.html#work">← All Projects</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footerin">
+    <span>© <span id="year"></span> Rohit Kumar · Room Racer (Meta Quest 3 / 3S)</span>
+    <div class="footer-links">
+      <a href="../index.html">Portfolio</a>
+      <a href="../index.html#work">Projects</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="https://www.meta.com/s/4lwnhbb4g" target="_blank" rel="noopener noreferrer">Alpha Testing ↗</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Image Lightbox Modal -->
+<div class="modal" id="lightboxModal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Screenshot viewer">
+  <div class="modal-dialog">
+    <div class="modal-head">
+      <strong id="lbTitle">Screenshot</strong>
+      <button class="modal-close" type="button" id="lbClose" aria-label="Close viewer">×</button>
+    </div>
+    <div class="modal-body">
+      <img id="lbImg" src="" alt="">
+    </div>
+    <div class="modal-foot">
+      <span id="lbCaption"></span>
+      <div class="modal-nav">
+        <button type="button" id="lbPrev">← Prev</button>
+        <button type="button" id="lbNext">Next →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Trailer Modal -->
+<div class="modal" id="trailerModal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Room Racer Gameplay Trailer">
+  <div class="modal-dialog">
+    <div class="modal-head">
+      <strong>Room Racer — Official Gameplay Trailer</strong>
+      <button class="modal-close" type="button" id="trailerClose" aria-label="Close trailer">×</button>
+    </div>
+    <div class="modal-body">
+      <video id="modalTrailer" poster="assets/cover.jpg" controls playsinline></video>
+    </div>
+    <div class="modal-foot">
+      <span>Actual gameplay footage · Meta Quest 3 / Quest 3S</span>
+      <a class="btn accent sm" href="https://www.meta.com/s/4lwnhbb4g" target="_blank" rel="noopener noreferrer">Alpha Testing ↗</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const gallerySlides = [
+  {src:"assets/photo-1.jpg",title:"Custom Track Creation",caption:"Draw glowing racing circuits inside your physical room around tables, rugs, and real-world obstacles."},
+  {src:"assets/photo-2.jpg",title:"4-Player Starting Grid",caption:"Compete head-to-head with up to four players before the race countdown hits go."},
+  {src:"assets/photo-3.jpg",title:"Spatial Elevation & Live HUD",caption:"Cars climb physical box ramps while displaying rank, distance, and boost telemetry."},
+  {src:"assets/photo-4.jpg",title:"Multiplayer Pack Racing",caption:"Tight corners, translucent ghosting, and floating player name tags keep action readable."},
+  {src:"assets/photo-5.jpg",title:"Dynamic Night Racing Mode",caption:"Low-light night environment with vehicle headlights, glowing checkpoint gates, and boost pickups."},
+  {src:"assets/headset-capture.jpg",title:"In-Headset Meta Quest 3 Capture",caption:"Authentic Meta Quest 3 passthrough capture showing the controller onboarding overlay over a real room."}
+];
+
+let currentIdx = 0;
+const lbModal = document.getElementById("lightboxModal");
+const lbImg = document.getElementById("lbImg");
+const lbTitle = document.getElementById("lbTitle");
+const lbCaption = document.getElementById("lbCaption");
+
+function showSlide(i){
+  currentIdx = (i + gallerySlides.length) % gallerySlides.length;
+  const s = gallerySlides[currentIdx];
+  lbImg.src = s.src;
+  lbImg.alt = s.title;
+  lbTitle.textContent = `${s.title} (${currentIdx + 1}/${gallerySlides.length})`;
+  lbCaption.textContent = s.caption;
+}
+function openLightbox(i){
+  showSlide(i);
+  lbModal.classList.add("open");
+  lbModal.setAttribute("aria-hidden","false");
+}
+function closeLightbox(){
+  lbModal.classList.remove("open");
+  lbModal.setAttribute("aria-hidden","true");
+}
+
+document.querySelectorAll(".gallery-item").forEach(btn=>{
+  btn.addEventListener("click",()=>openLightbox(Number(btn.dataset.idx)));
+});
+document.getElementById("lbClose").addEventListener("click",closeLightbox);
+document.getElementById("lbPrev").addEventListener("click",()=>showSlide(currentIdx - 1));
+document.getElementById("lbNext").addEventListener("click",()=>showSlide(currentIdx + 1));
+lbModal.addEventListener("click",e=>{if(e.target===lbModal)closeLightbox()});
+
+const trailerModal = document.getElementById("trailerModal");
+const modalTrailer = document.getElementById("modalTrailer");
+const inlineTrailer = document.getElementById("inlineTrailer");
+
+function openTrailer(){
+  if(inlineTrailer && !inlineTrailer.paused) inlineTrailer.pause();
+  modalTrailer.src = "assets/trailer.mp4";
+  trailerModal.classList.add("open");
+  trailerModal.setAttribute("aria-hidden","false");
+  modalTrailer.play().catch(()=>{});
+}
+function closeTrailer(){
+  modalTrailer.pause();
+  modalTrailer.removeAttribute("src");
+  modalTrailer.load();
+  trailerModal.classList.remove("open");
+  trailerModal.setAttribute("aria-hidden","true");
+}
+document.getElementById("openTrailerBtn").addEventListener("click",openTrailer);
+const heroCard = document.getElementById("heroTrailerCard");
+heroCard.addEventListener("click",openTrailer);
+heroCard.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openTrailer()}});
+document.getElementById("trailerClose").addEventListener("click",closeTrailer);
+trailerModal.addEventListener("click",e=>{if(e.target===trailerModal)closeTrailer()});
+
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){closeLightbox();closeTrailer();}
+  if(lbModal.classList.contains("open")){
+    if(e.key==="ArrowLeft") showSlide(currentIdx - 1);
+    if(e.key==="ArrowRight") showSlide(currentIdx + 1);
+  }
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

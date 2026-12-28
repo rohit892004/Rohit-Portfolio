@@ -28,6 +28,89 @@ section{padding:74px 0;border-top:1px solid #ffffff10}.section-head{display:flex
 .play-overlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;border:1px solid #ffffffb0;background:#fff;color:#fa4d9a;display:grid;place-items:center;box-shadow:0 8px 28px #0006;cursor:pointer;font-size:1.15rem;transition:.2s}
 .play-overlay:hover{transform:translate(-50%,-50%) scale(1.1);background:var(--lime);color:#111}
 .project{overflow:hidden}.project h3{margin-top:0}.project .project-actions{margin-top:2px}
+/* Featured AAA Project Card (Room Racer) */
+.project.featured-aaa{
+  grid-column:1 / -1;
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:28px;
+  padding:22px;
+  min-height:0;
+  border-radius:24px;
+  border:1px solid #ff8c2b55;
+  background:
+    radial-gradient(ellipse at 92% 8%, #ff8c2b22 0, transparent 42%),
+    radial-gradient(ellipse at 0% 100%, #74e7ff14 0, transparent 42%),
+    linear-gradient(145deg,#191e2b,#0f131b);
+  box-shadow:0 22px 60px #00000066, inset 0 1px 0 #ffffff16;
+  position:relative;
+}
+.project.featured-aaa:hover{transform:translateY(-4px);border-color:#ff9a3caa;box-shadow:0 28px 75px #00000080, 0 0 0 1px #ff8c2b33}
+.aaa-media{
+  position:relative;overflow:hidden;border-radius:16px;
+  background:#080a0f;border:1px solid #ffffff1c;
+  min-height:260px;isolation:isolate;
+}
+.aaa-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.project.featured-aaa:hover .aaa-media img{transform:scale(1.03)}
+.aaa-media::after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(0deg,#080a10d4 0%,transparent 52%,#080a1033 100%);
+}
+.aaa-media-top{
+  position:absolute;top:14px;left:14px;right:14px;z-index:2;
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.aaa-badge{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:5px 11px;border-radius:999px;
+  background:#0b0d12dc;border:1px solid #ff8c2b77;
+  color:#ffd0a0;font-size:.7rem;font-weight:850;letter-spacing:.08em;text-transform:uppercase;
+  backdrop-filter:blur(8px);
+}
+.aaa-badge .pulse-dot{width:7px;height:7px;border-radius:50%;background:#ff8c2b;box-shadow:0 0 10px #ff8c2b}
+.aaa-badge.xr-pill{border-color:#74e7ff66;color:var(--cyan)}
+.aaa-media .play-overlay{
+  z-index:2;width:62px;height:62px;font-size:1.3rem;
+  background:linear-gradient(135deg,#ff9a3c,#ff6b1a);color:#140c04;
+  border:2px solid #ffffffdd;box-shadow:0 10px 30px #000a, 0 0 0 7px #ff8c2b2e;
+}
+.aaa-media .play-overlay:hover{background:var(--lime);color:#10140b;transform:translate(-50%,-50%) scale(1.09)}
+.aaa-media-label{
+  position:absolute;left:16px;right:16px;bottom:14px;z-index:2;
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  color:#fff;font-size:.72rem;font-weight:850;letter-spacing:.13em;text-transform:uppercase;
+}
+.aaa-media-label span:last-child{color:#ffd0a0}
+.aaa-body{display:flex;flex-direction:column;justify-content:center;gap:0}
+.aaa-kicker{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+  font-size:.72rem;font-weight:850;letter-spacing:.14em;text-transform:uppercase;color:#ffaa5e;margin-bottom:10px;
+}
+.aaa-body h3{font-size:clamp(1.45rem,2.4vw,1.95rem);letter-spacing:-.04em;line-height:1.12;margin:0 0 10px}
+.aaa-body p{font-size:.93rem;color:#c2cad8;margin:0 0 14px}
+.aaa-status-note{
+  font-size:.78rem;color:#ffd2a6;
+  border-left:2px solid #ff8c2b;padding-left:10px;margin-bottom:14px;
+}
+.aaa-specs{
+  display:flex;flex-wrap:wrap;gap:14px;margin-bottom:14px;
+  font-size:.78rem;color:var(--muted);
+}
+.aaa-specs strong{color:var(--text)}
+.project.featured-aaa .chips{margin:0 0 18px;gap:7px}
+.project.featured-aaa .chip{font-size:.74rem;padding:5px 10px}
+.project.featured-aaa .chip.sdk{border-color:#74e7ff55;color:#d6f6ff;background:#74e7ff12}
+.aaa-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn.aaa-orange{
+  background:linear-gradient(135deg,#ff9a3c,#ff6b1a);
+  color:#140c04;border-color:#ff9a3c;
+  box-shadow:0 8px 24px #ff7b1a33;
+}
+@media(max-width:900px){
+  .project.featured-aaa{grid-template-columns:1fr;gap:18px;padding:18px}
+  .aaa-media{min-height:220px}
+}
 .video-modal{position:fixed;inset:0;z-index:99;background:#03050bea;display:none;align-items:center;justify-content:center;padding:22px}
 .video-modal.open{display:flex}.video-dialog{width:min(960px,100%);background:#111620;border:1px solid #ffffff28;border-radius:20px;padding:14px;box-shadow:0 25px 100px #000b}
 .video-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 4px 13px}.video-dialog-head strong{font-size:1rem}.video-close{border:1px solid #ffffff30;background:#202735;color:#fff;border-radius:50%;width:38px;height:38px;cursor:pointer;font-size:1.2rem}
@@ -111,6 +194,7 @@ const profilePhotoData = document.getElementById("profilePhoto").src;
    4) Vercel deployment: static site, no build command needed.
 */
 const projects = [
+ {featured:true,title:"Room Racer – Mixed Reality Multiplayer Racing Game",folder:"RoomRacer",category:["xr","game"],icon:"🏎",type:"MIXED REALITY · MULTIPLAYER",platform:"Meta Quest 3 / Quest 3S",status:"Submitted to Meta Horizon Store for review on 26 December 2026 (Pending Meta approval).",desc:"An immersive Mixed Reality multiplayer racing game built entirely with Unity and the Meta XR SDK ecosystem. Turn your real room into a custom racing track, race up to four players online or on local Wi-Fi, switch between dynamic day and night environments, and play with Quest or compatible external controllers.",tags:["Unity","C#","Meta XR SDK","Meta All-in-One SDK","Meta Passthrough","Spatial APIs","Multiplayer"],thumbImage:"room-racer/assets/cover.jpg",localVideoUrl:"room-racer/assets/trailer.mp4",posterUrl:"room-racer/assets/cover.jpg",detailUrl:"room-racer/index.html",alphaUrl:"https://www.meta.com/s/4lwnhbb4g",videoUrl:"",glow:"#ff8c2b",shade:"#3d2210"},
  {title:"3D First Person Shooter Game",folder:"3D First person Shooter Game",category:"game",icon:"◈",type:"3D GAME",desc:"First-person gameplay, enemy encounters, immersive lighting and responsive combat interactions.",tags:["Unity 3D","C#","Gameplay"],videoUrl:"https://drive.google.com/file/d/1EIWRnABK8B9UTKfbeLKBH2F1-qgJBepp/view?usp=drive_link",phoneUrl:"videos/3d-first-person-shooter-game.mp4",glow:"#ff4d72",shade:"#40202e"},
  {title:"Air Penalty",folder:"AIR_Penlty",category:["ai","game"],icon:"⚽",type:"MOTION GAME",desc:"Webcam penalty game played with your body: kick the air, the ball follows your leg, and a goalkeeper dives to stop it.",tags:["Python","OpenCV","MediaPipe"],videoUrl:"https://drive.google.com/file/d/1K8JLgFJ-tM_euYFQS9BxuoV4zA6uYmdG/view?usp=drive_link",phoneUrl:"videos/air-penalty.mp4",liveUrl:"https://air-penalty.vercel.app",glow:"#ffb81c",shade:"#17402a"},
  {title:"ANN Neural Lab VR",folder:"ANN_NEURAL_LAB_VR",category:"xr",icon:"⌘",type:"VR LEARNING",desc:"An immersive neural-network learning experience designed to make ANN concepts interactive in VR.",tags:["VR","ANN","Learning"],videoUrl:"https://drive.google.com/file/d/1UBfPy-OpgeLmM-DEP6O2RroYNoneiR4q/view?usp=drive_link",phoneUrl:"videos/ann-neural-lab-vr.mp4",glow:"#a78bfa",shade:"#28234b"},
@@ -145,6 +229,20 @@ function videoEmbed(url){
 function openVideo(project, videoIndex=0){
  const modal=document.getElementById("videoModal");
  const frame=document.getElementById("videoFrame");
+ if(project.localVideoUrl){
+   document.getElementById("videoTitle").textContent=project.title+" — Gameplay Trailer";
+   clearPlayer();
+   frame.innerHTML=`<div class="video-player-wrap own"><video src="${escapeHTML(project.localVideoUrl)}"${project.posterUrl?` poster="${escapeHTML(project.posterUrl)}"`:""} aria-label="${escapeHTML(project.title)} trailer" controls playsinline></video></div><button class="btn primary video-full" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full screen</button><div class="video-fallback"><span>Official 1080p gameplay trailer ·</span>${project.detailUrl?`<a href="${escapeHTML(project.detailUrl)}">Open full project page →</a>`:""}${project.alphaUrl?`<a href="${escapeHTML(project.alphaUrl)}" target="_blank" rel="noopener noreferrer">Alpha Testing ↗</a>`:""}</div>`;
+   const wrap=frame.querySelector(".video-player-wrap"), full=frame.querySelector(".video-full"), video=wrap.querySelector("video");
+   if(video){video.play().catch(()=>{});}
+   if(document.fullscreenEnabled) full.onclick=()=>{video.requestFullscreen().then(()=>screen.orientation.lock("landscape")).catch(()=>{})};
+   else {
+     full.remove();
+     if(video) video.onloadedmetadata=()=>{if(video.webkitSupportsFullscreen){full.onclick=()=>video.webkitEnterFullscreen();wrap.after(full)}};
+   }
+   modal.classList.add("open");modal.setAttribute("aria-hidden","false");
+   return;
+ }
  const urls=project.videoUrls || [project.videoUrl].filter(Boolean);
  const selectedUrl=urls[videoIndex] || project.videoUrl;
  document.getElementById("videoTitle").textContent=project.title + (urls.length>1 ? " — Video "+(videoIndex+1) : "");
@@ -194,7 +292,35 @@ function driveThumbnail(url){
 }
 function renderProjects(filter="all"){
  const grid=document.getElementById("projectGrid");
- grid.innerHTML=projects.filter(p=>filter==="all"||[].concat(p.category).includes(filter)).map(p=>`
+ grid.innerHTML=projects.filter(p=>filter==="all"||[].concat(p.category).includes(filter)).map(p=>p.featured?`
+  <article class="project featured-aaa">
+   <div class="aaa-media">
+    <img src="${escapeHTML(p.thumbImage)}" alt="${escapeHTML(p.title)} cover artwork" loading="lazy">
+    <div class="aaa-media-top">
+     <span class="aaa-badge"><span class="pulse-dot"></span>Featured · In Review</span>
+     <span class="aaa-badge xr-pill">Meta XR SDK</span>
+    </div>
+    <button class="play-overlay" aria-label="Watch ${escapeHTML(p.title)} trailer" data-play="${escapeHTML(p.title)}">▶</button>
+    <div class="aaa-media-label"><span>${escapeHTML(p.platform||"META QUEST 3")}</span><span>Watch 1080p Trailer</span></div>
+   </div>
+   <div class="aaa-body">
+    <div class="aaa-kicker"><span>★ Flagship Project</span><span>·</span><span>${escapeHTML(p.type)}</span></div>
+    <h3>${escapeHTML(p.title)}</h3>
+    <p>${escapeHTML(p.desc)}</p>
+    <div class="aaa-status-note">${escapeHTML(p.status||"")}</div>
+    <div class="aaa-specs">
+     <span><strong>Platform:</strong> ${escapeHTML(p.platform||"Meta Quest 3 / 3S")}</span>
+     <span><strong>Players:</strong> Up to 4 Online</span>
+     <span><strong>Engine:</strong> Unity + C#</span>
+    </div>
+    <div class="chips">${p.tags.map(t=>`<span class="chip${t.includes("Meta")?" sdk":""}">${escapeHTML(t)}</span>`).join("")}</div>
+    <div class="aaa-actions">
+     <a class="btn aaa-orange" style="padding:9px 16px;font-size:.82rem" href="${escapeHTML(p.detailUrl)}">View Project Details →</a>
+     <button class="btn primary" style="padding:9px 15px;font-size:.82rem;cursor:pointer" data-play="${escapeHTML(p.title)}">▶ Watch Trailer</button>
+     ${p.alphaUrl?`<a class="btn" style="padding:9px 15px;font-size:.82rem;border-color:#74e7ff55;color:var(--cyan)" href="${escapeHTML(p.alphaUrl)}" target="_blank" rel="noopener noreferrer">Alpha Testing ↗</a>`:""}
+    </div>
+   </div>
+  </article>`:`
   <article class="project">
    <div class="video-thumb" style="--glow:${p.glow};--shade:${p.shade}">
     ${driveThumbnail(p.videoUrl)}
