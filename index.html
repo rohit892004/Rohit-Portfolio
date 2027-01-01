@@ -64,11 +64,11 @@ section{padding:74px 0;border-top:1px solid #ffffff10}.section-head{display:flex
 .aaa-badge{
   display:inline-flex;align-items:center;gap:7px;
   padding:5px 11px;border-radius:999px;
-  background:#0b0d12dc;border:1px solid #ff8c2b77;
-  color:#ffd0a0;font-size:.7rem;font-weight:850;letter-spacing:.08em;text-transform:uppercase;
+  background:#0b0d12dc;border:1px solid #c8ff5477;
+  color:var(--lime);font-size:.7rem;font-weight:850;letter-spacing:.08em;text-transform:uppercase;
   backdrop-filter:blur(8px);
 }
-.aaa-badge .pulse-dot{width:7px;height:7px;border-radius:50%;background:#ff8c2b;box-shadow:0 0 10px #ff8c2b}
+.aaa-badge .pulse-dot{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime)}
 .aaa-badge.xr-pill{border-color:#74e7ff66;color:var(--cyan)}
 .aaa-media .play-overlay{
   z-index:2;width:62px;height:62px;font-size:1.3rem;
@@ -90,8 +90,8 @@ section{padding:74px 0;border-top:1px solid #ffffff10}.section-head{display:flex
 .aaa-body h3{font-size:clamp(1.45rem,2.4vw,1.95rem);letter-spacing:-.04em;line-height:1.12;margin:0 0 10px}
 .aaa-body p{font-size:.93rem;color:#c2cad8;margin:0 0 14px}
 .aaa-status-note{
-  font-size:.78rem;color:#ffd2a6;
-  border-left:2px solid #ff8c2b;padding-left:10px;margin-bottom:14px;
+  font-size:.78rem;color:#dffea0;
+  border-left:2px solid var(--lime);padding-left:10px;margin-bottom:14px;
 }
 .aaa-specs{
   display:flex;flex-wrap:wrap;gap:14px;margin-bottom:14px;
@@ -194,7 +194,7 @@ const profilePhotoData = document.getElementById("profilePhoto").src;
    4) Vercel deployment: static site, no build command needed.
 */
 const projects = [
- {featured:true,title:"Room Racer – Mixed Reality Multiplayer Racing Game",folder:"RoomRacer",category:["xr","game"],icon:"🏎",type:"MIXED REALITY · MULTIPLAYER",platform:"Meta Quest 3 / Quest 3S",status:"Submitted to Meta Horizon Store for review on 26 December 2026 (Pending Meta approval).",desc:"An immersive Mixed Reality multiplayer racing game built entirely with Unity and the Meta XR SDK ecosystem. Turn your real room into a custom racing track, race up to four players online or on local Wi-Fi, switch between dynamic day and night environments, and play with Quest or compatible external controllers.",tags:["Unity","C#","Meta XR SDK","Meta All-in-One SDK","Meta Passthrough","Spatial APIs","Multiplayer"],thumbImage:"room-racer/assets/cover.jpg",localVideoUrl:"room-racer/assets/trailer.mp4",posterUrl:"room-racer/assets/cover.jpg",detailUrl:"room-racer/index.html",alphaUrl:"https://www.meta.com/s/4lwnhbb4g",videoUrl:"",glow:"#ff8c2b",shade:"#3d2210"},
+ {featured:true,title:"Room Racer – Mixed Reality Multiplayer Racing Game",folder:"RoomRacer",category:["xr","game"],icon:"🏎",type:"MIXED REALITY · MULTIPLAYER",platform:"Meta Quest 3 / Quest 3S",status:"Now published on the Meta Horizon Store for Meta Quest 3 & Quest 3S.",desc:"An immersive Mixed Reality multiplayer racing game built entirely with Unity and the Meta XR SDK ecosystem. Turn your real room into a custom racing track, race up to four players online or on local Wi-Fi, switch between dynamic day and night environments, and play with Quest or compatible external controllers.",tags:["Unity","C#","Meta XR SDK","Meta All-in-One SDK","Meta Passthrough","Spatial APIs","Multiplayer"],thumbImage:"room-racer/assets/cover.jpg",localVideoUrl:"room-racer/assets/trailer.mp4",posterUrl:"room-racer/assets/cover.jpg",detailUrl:"room-racer/index.html",storeUrl:"https://www.meta.com/en-gb/experiences/room-racer/1656275626299385/",videoUrl:"",glow:"#ff8c2b",shade:"#3d2210"},
  {title:"3D First Person Shooter Game",folder:"3D First person Shooter Game",category:"game",icon:"◈",type:"3D GAME",desc:"First-person gameplay, enemy encounters, immersive lighting and responsive combat interactions.",tags:["Unity 3D","C#","Gameplay"],videoUrl:"https://drive.google.com/file/d/1EIWRnABK8B9UTKfbeLKBH2F1-qgJBepp/view?usp=drive_link",phoneUrl:"videos/3d-first-person-shooter-game.mp4",glow:"#ff4d72",shade:"#40202e"},
  {title:"Air Penalty",folder:"AIR_Penlty",category:["ai","game"],icon:"⚽",type:"MOTION GAME",desc:"Webcam penalty game played with your body: kick the air, the ball follows your leg, and a goalkeeper dives to stop it.",tags:["Python","OpenCV","MediaPipe"],videoUrl:"https://drive.google.com/file/d/1K8JLgFJ-tM_euYFQS9BxuoV4zA6uYmdG/view?usp=drive_link",phoneUrl:"videos/air-penalty.mp4",liveUrl:"https://air-penalty.vercel.app",glow:"#ffb81c",shade:"#17402a"},
  {title:"ANN Neural Lab VR",folder:"ANN_NEURAL_LAB_VR",category:"xr",icon:"⌘",type:"VR LEARNING",desc:"An immersive neural-network learning experience designed to make ANN concepts interactive in VR.",tags:["VR","ANN","Learning"],videoUrl:"https://drive.google.com/file/d/1UBfPy-OpgeLmM-DEP6O2RroYNoneiR4q/view?usp=drive_link",phoneUrl:"videos/ann-neural-lab-vr.mp4",glow:"#a78bfa",shade:"#28234b"},
@@ -232,7 +232,7 @@ function openVideo(project, videoIndex=0){
  if(project.localVideoUrl){
    document.getElementById("videoTitle").textContent=project.title+" — Gameplay Trailer";
    clearPlayer();
-   frame.innerHTML=`<div class="video-player-wrap own"><video src="${escapeHTML(project.localVideoUrl)}"${project.posterUrl?` poster="${escapeHTML(project.posterUrl)}"`:""} aria-label="${escapeHTML(project.title)} trailer" controls playsinline></video></div><button class="btn primary video-full" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full screen</button><div class="video-fallback"><span>Official 1080p gameplay trailer ·</span>${project.detailUrl?`<a href="${escapeHTML(project.detailUrl)}">Open full project page →</a>`:""}${project.alphaUrl?`<a href="${escapeHTML(project.alphaUrl)}" target="_blank" rel="noopener noreferrer">Alpha Testing ↗</a>`:""}</div>`;
+   frame.innerHTML=`<div class="video-player-wrap own"><video src="${escapeHTML(project.localVideoUrl)}"${project.posterUrl?` poster="${escapeHTML(project.posterUrl)}"`:""} aria-label="${escapeHTML(project.title)} trailer" controls playsinline></video></div><button class="btn primary video-full" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full screen</button><div class="video-fallback"><span>Official 1080p gameplay trailer ·</span>${project.detailUrl?`<a href="${escapeHTML(project.detailUrl)}">Open full project page →</a>`:""}${project.storeUrl?`<a href="${escapeHTML(project.storeUrl)}" target="_blank" rel="noopener noreferrer">Meta Horizon Store ↗</a>`:""}</div>`;
    const wrap=frame.querySelector(".video-player-wrap"), full=frame.querySelector(".video-full"), video=wrap.querySelector("video");
    if(video){video.play().catch(()=>{});}
    if(document.fullscreenEnabled) full.onclick=()=>{video.requestFullscreen().then(()=>screen.orientation.lock("landscape")).catch(()=>{})};
@@ -297,7 +297,7 @@ function renderProjects(filter="all"){
    <div class="aaa-media">
     <img src="${escapeHTML(p.thumbImage)}" alt="${escapeHTML(p.title)} cover artwork" loading="lazy">
     <div class="aaa-media-top">
-     <span class="aaa-badge"><span class="pulse-dot"></span>Featured · In Review</span>
+     <span class="aaa-badge"><span class="pulse-dot"></span>Featured · Live on Store</span>
      <span class="aaa-badge xr-pill">Meta XR SDK</span>
     </div>
     <button class="play-overlay" aria-label="Watch ${escapeHTML(p.title)} trailer" data-play="${escapeHTML(p.title)}">▶</button>
@@ -317,7 +317,7 @@ function renderProjects(filter="all"){
     <div class="aaa-actions">
      <a class="btn aaa-orange" style="padding:9px 16px;font-size:.82rem" href="${escapeHTML(p.detailUrl)}">View Project Details →</a>
      <button class="btn primary" style="padding:9px 15px;font-size:.82rem;cursor:pointer" data-play="${escapeHTML(p.title)}">▶ Watch Trailer</button>
-     ${p.alphaUrl?`<a class="btn" style="padding:9px 15px;font-size:.82rem;border-color:#74e7ff55;color:var(--cyan)" href="${escapeHTML(p.alphaUrl)}" target="_blank" rel="noopener noreferrer">Alpha Testing ↗</a>`:""}
+     ${p.storeUrl?`<a class="btn" style="padding:9px 15px;font-size:.82rem;border-color:#74e7ff55;color:var(--cyan)" href="${escapeHTML(p.storeUrl)}" target="_blank" rel="noopener noreferrer">Meta Horizon Store ↗</a>`:""}
     </div>
    </div>
   </article>`:`
